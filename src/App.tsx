@@ -85,7 +85,7 @@ const badmintonPhotos: InterestPhoto[] = [
 ]
 type ProjectImage = { src?: string; alt?: string; label: string; className?: string }
 // A project description entry is either a plain paragraph (string) or a ready-made block such as <p> or <Eq>.
-type ProjectItem = { id: string; name: string; platform: string; stack: string[]; summary: string; description: React.ReactNode[]; images: ProjectImage[]; link?: string }
+type ProjectItem = { id: string; name: string; platform: string; stack: string[]; summary: string; description: React.ReactNode[]; images: ProjectImage[]; link?: string; linkLabel?: string; repo?: string }
 
 // Small math typesetting helpers for project write-ups (no external math library needed).
 function Frac({ top, bottom }: { top: React.ReactNode; bottom: React.ReactNode }) {
@@ -146,6 +146,53 @@ const projects: ProjectItem[] = [
       { src: '/images/projects/windlylab/flight-simulation-autopilot.webp', alt: 'WindlyLab flight simulation panel with the autopilot holding an airliner at 3,039 metres.', label: 'Flight simulation · autopilot hold' },
       { src: '/images/projects/windlylab/slats-flaps-separation.webp', alt: 'WindlyLab airliner wing with slats and flaps deployed, showing large swirls as air separates from the wing.', label: 'Slats & flaps · flow separation' },
       { src: '/images/projects/windlylab/velocity-field.webp', alt: 'WindlyLab velocity magnitude field in colour, showing fast and slow air around the high-lift wing and vortices in its wake.', label: 'Velocity field view' },
+    ],
+  },
+  {
+    id: 'statsly', name: 'Statsly', platform: 'macOS app · System monitor', stack: ['Swift 6', 'SwiftUI', 'AppKit', 'Swift Charts', 'WidgetKit'],
+    link: 'https://github.com/shandypratamaa/Statsly/releases/latest', linkLabel: 'Download', repo: 'https://github.com/shandypratamaa/Statsly',
+    summary: 'A free, open-source system monitor for Apple Silicon MacBooks that explains why your Mac is slow, hot, loud or draining.',
+    description: [
+      'Statsly is a free, open-source system monitor for Apple Silicon MacBooks. It turns raw hardware readings into plain answers to everyday questions: why is my Mac slow, hot, loud or draining? Its centerpiece is a live 3D cutaway of your exact MacBook model, where the fans spin at their real speed and the airflow changes color with temperature. Statsly only reads and explains. It never changes settings, never controls fans and never quits an app unless you confirm.',
+      <h3 className="project-modal-subheading">How it’s made</h3>,
+      'Statsly is a native macOS app written in Swift 6 with SwiftUI, AppKit and Swift Charts. Its core logic lives in a separate Swift package, StatslyCore, covered by 156 automated tests. Readings come from public macOS APIs plus lower-level sources:',
+      <ul className="project-modal-list">
+        <li><strong>IOKit</strong>: GPU load, battery and storage.</li>
+        <li><strong>SMC</strong>: temperatures, fans and system power, read-only.</li>
+        <li><strong>IOReport</strong>: CPU and GPU clock speeds and power.</li>
+        <li><strong>IOHID</strong>: the ambient light and lid angle sensors.</li>
+        <li><strong>MultitouchSupport</strong>: trackpad finger and force data.</li>
+      </ul>,
+      'The hardware tests use the standard Apple frameworks: LocalAuthentication, AVFoundation and CoreLocation. Desktop widgets and Control Center controls are built with WidgetKit, sharing data through an App Group with private details removed. Updates arrive through Sparkle as EdDSA-signed packages, usually small delta downloads. When a private API fails after a macOS update, Statsly hides that section rather than show wrong numbers. It requires macOS 15.6 or later.',
+      <h3 className="project-modal-subheading">Key features</h3>,
+      <ul className="project-modal-list">
+        <li><strong>3D MacBook</strong>: an interactive cutaway with real fan speeds, airflow and clickable components.</li>
+        <li><strong>One-Click Diagnose</strong>: a 10-second health check that scores your Mac out of 100, explains each problem and keeps a history.</li>
+        <li><strong>App Impact</strong>: which apps used the most energy, CPU, memory and wake-ups, including battery use while unplugged.</li>
+        <li><strong>Reliability</strong>: frozen-app alerts, startup time tracking and crash reports explained in plain words.</li>
+        <li><strong>Hardware Test</strong>: an animated, key-by-key and gesture-by-gesture check of the Mac’s hardware.</li>
+        <li><strong>Custom menu bar</strong>: up to eight items in six styles, each with its own dropdown.</li>
+      </ul>,
+      <h3 className="project-modal-subheading">All features</h3>,
+      <ul className="project-modal-list">
+        <li><strong>Monitor</strong>: Overview, Performance (per-core CPU, GPU, memory, swap), Temperatures and fans, Network, Battery (health, cycles, charging watts, energy by app), Storage (breakdown, S.M.A.R.T. status, external drives).</li>
+        <li><strong>Health</strong>: Diagnose, Ask a Question (slow, hot, loud, draining), Reliability, Battery Forecast with charging habits, Junk Finder (screenshots, large, old and duplicate files, forgotten documents, installers), Weekly Report.</li>
+        <li><strong>Device</strong>: Device specs, Hardware Test (keyboard, trackpad, mouse, Touch ID, camera, microphone, speakers, display, light and lid sensors, location, plus a trackpad scale), Sessions for recording games or exports.</li>
+        <li><strong>Everywhere</strong>: 16 desktop widgets, Control Center controls, a menu bar popover, a share card, seven themes, a Playground for simulating other MacBooks, and in-app updates.</li>
+      </ul>,
+      <h3 className="project-modal-subheading">Privacy</h3>,
+      'Statsly has no account, analytics or tracking. It connects to the internet only to check for updates and for an optional public IP lookup. Serial numbers and network details stay hidden by default and are never exported. Camera, microphone and location access is requested only when you start the related test, and nothing is recorded.',
+      'Statsly is MIT-licensed. © 2026 Shandy Putra Pratama.',
+    ],
+    images: [
+      { src: '/images/projects/statsly/overview-3d-max.jpg', alt: 'Statsly Overview page with a 3D cutaway of a MacBook Pro 16-inch showing fan speeds, chip temperature, memory, SSD and battery.', label: 'Overview · 3D MacBook', className: 'shot-dark' },
+      { src: '/images/projects/statsly/health-check.jpg', alt: 'Statsly One-Click Diagnose report scoring the Mac out of 100 and explaining each problem.', label: 'One-Click Diagnose', className: 'shot-dark' },
+      { src: '/images/projects/statsly/app-impact.jpg', alt: 'Statsly App Impact page ranking apps by energy, CPU, memory and wake-ups.', label: 'App Impact', className: 'shot-dark' },
+      { src: '/images/projects/statsly/reliability.jpg', alt: 'Statsly Reliability page with frozen-app alerts, startup times and crash reports.', label: 'Reliability', className: 'shot-dark' },
+      { src: '/images/projects/statsly/hardware-test.jpg', alt: 'Statsly Hardware Test checking the keyboard and other hardware key by key.', label: 'Hardware Test', className: 'shot-dark' },
+      { src: '/images/projects/statsly/popover-3d.jpg', alt: 'Statsly menu bar popover with a small 3D MacBook and live readings.', label: 'Menu bar popover', className: 'shot-dark' },
+      { src: '/images/projects/statsly/widgets.jpg', alt: 'A grid of Statsly desktop widgets showing CPU, GPU, memory, temperatures, fans and battery.', label: 'Desktop widgets', className: 'shot-dark' },
+      { src: '/images/projects/statsly/theme-sunset.jpg', alt: 'Statsly in its Sunset theme.', label: 'Sunset theme', className: 'shot-dark' },
     ],
   },
   {
@@ -526,7 +573,7 @@ function ProjectShowcase() {
     <div className="project-grid">{projects.map((project) => {
       const cover = project.images.find((image) => image.src)
       return <div className="project-card-wrap" key={project.id}>
-      {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live in a new tab`}><span className="project-live-dot" aria-hidden="true"/>Live <span aria-hidden="true">↗</span></a>}
+      {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`${project.linkLabel ?? 'Open'} ${project.name} (opens in a new tab)`}><span className="project-live-dot" aria-hidden="true"/>{project.linkLabel ?? 'Live'} <span aria-hidden="true">↗</span></a>}
       <button className="project-card" onClick={(event) => openProject(project, event)} aria-haspopup="dialog">
         {cover && <span className={`project-card-media ${cover.className ?? ''}`}><img src={cover.src} alt="" loading="lazy" decoding="async"/></span>}
         <span className="project-card-content">
@@ -541,7 +588,10 @@ function ProjectShowcase() {
     })}</div>
     {selectedProject && createPortal(<div className={`project-modal-backdrop ${projectDismiss.closing ? 'is-closing' : ''}`} onClick={(event) => { if (event.target === event.currentTarget) projectDismiss.dismiss(() => setSelectedProject(null)) }} onKeyDown={(event) => { if (event.key === 'Escape') projectDismiss.dismiss(() => setSelectedProject(null)) }}>
       <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-describedby="project-modal-summary">
-        <div className="project-modal-heading"><div><p className="eyebrow"><span className="eyebrow-line"/>{selectedProject.platform}</p><h2 id="project-modal-title">{selectedProject.name}</h2><p id="project-modal-summary" className="project-modal-summary">{selectedProject.summary}</p><span className="project-stack" aria-label="Built with">{selectedProject.stack.map((tool) => <span key={tool}>{tool}</span>)}</span>{selectedProject.link && <a className="button button-primary project-live-button" href={selectedProject.link} target="_blank" rel="noreferrer">Open {selectedProject.name} <span aria-hidden="true">↗</span></a>}</div><button ref={closeButton} className="project-modal-close" onClick={() => projectDismiss.dismiss(() => setSelectedProject(null))} aria-label="Close project details">×</button></div>
+        <div className="project-modal-heading"><div><p className="eyebrow"><span className="eyebrow-line"/>{selectedProject.platform}</p><h2 id="project-modal-title">{selectedProject.name}</h2><p id="project-modal-summary" className="project-modal-summary">{selectedProject.summary}</p><span className="project-stack" aria-label="Built with">{selectedProject.stack.map((tool) => <span key={tool}>{tool}</span>)}</span>{(selectedProject.link || selectedProject.repo) && <span className="project-live-actions">
+          {selectedProject.link && <a className="button button-primary project-live-button" href={selectedProject.link} target="_blank" rel="noreferrer">{selectedProject.linkLabel ?? 'Open'} {selectedProject.name} <span aria-hidden="true">↗</span></a>}
+          {selectedProject.repo && <a className="button button-outline project-live-button" href={selectedProject.repo} target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>}
+        </span>}</div><button ref={closeButton} className="project-modal-close" onClick={() => projectDismiss.dismiss(() => setSelectedProject(null))} aria-label="Close project details">×</button></div>
         <div className="project-modal-description">{selectedProject.description.map((block, index) => typeof block === 'string' ? <p key={index}>{block}</p> : <React.Fragment key={index}>{block}</React.Fragment>)}</div>
         <div className="project-modal-gallery"><div className="project-gallery-heading"><div><p className="eyebrow"><span className="eyebrow-line"/>GALLERY</p><h3>Inside {selectedProject.name}.</h3></div><span>{selectedProject.images.length ? `${selectedProject.images.filter((image) => image.src).length} screenshots` : 'Screenshots to come'}</span></div><div className="project-image-slots" aria-label={`${selectedProject.name} screenshots`}>{selectedProject.images.length ? selectedProject.images.map((image, index) => image.src && image.alt ? <figure className={`project-image-card ${image.className ?? ''}`} key={image.src}><button className="project-image-preview-trigger" type="button" aria-haspopup="dialog" aria-label={`Preview ${image.label}`} onClick={(event) => openImagePreview(image, event)}><img className={image.className} src={image.src} alt={image.alt} loading="lazy" decoding="async"/><span className="project-image-zoom" aria-hidden="true">↗</span></button><figcaption>{image.label}</figcaption></figure> : <div className="project-image-pending" key={`pending-${index}`}><span aria-hidden="true">＋</span><span>{image.label}</span></div>) : <><div className="project-image-slot"><span aria-hidden="true">＋</span><span>App screenshot</span></div><div className="project-image-slot"><span aria-hidden="true">＋</span><span>Feature preview</span></div><div className="project-image-slot"><span aria-hidden="true">＋</span><span>More images</span></div></>}</div></div>
       </section>
