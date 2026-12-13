@@ -546,3 +546,8 @@ a.contact-card:hover,a.contact-card:focus-visible{background:var(--surface2)}
 .project-modal-list li::marker{color:var(--teal)}
 .project-modal-list strong{color:var(--text);font-weight:500}
 .project-image-card.shot-dark .project-image-preview-trigger,.project-image-card.shot-dark img,.image-preview-dialog img.shot-dark{background:#12161b}
+
+/* Project status badge (e.g. Halted) */
+.project-status-badge{position:absolute;z-index:2;top:12px;right:12px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(232,176,92,.45);border-radius:999px;background:rgba(9,12,13,.86);backdrop-filter:blur(6px);color:#f0c98a;font:500 13px var(--sans);pointer-events:none}
+.project-status-badge>span{width:7px;height:7px;border-radius:50%;background:#e8b05c;box-shadow:0 0 0 3px rgba(232,176,92,.18)}
+.project-status-badge.is-inline{position:static;margin:0 0 16px;pointer-events:auto}

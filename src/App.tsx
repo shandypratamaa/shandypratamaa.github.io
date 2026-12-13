@@ -85,7 +85,7 @@ const badmintonPhotos: InterestPhoto[] = [
 ]
 type ProjectImage = { src?: string; alt?: string; label: string; className?: string }
 // A project description entry is either a plain paragraph (string) or a ready-made block such as <p> or <Eq>.
-type ProjectItem = { id: string; name: string; platform: string; stack: string[]; summary: string; description: React.ReactNode[]; images: ProjectImage[]; link?: string; linkLabel?: string; repo?: string }
+type ProjectItem = { id: string; name: string; platform: string; stack: string[]; summary: string; description: React.ReactNode[]; images: ProjectImage[]; link?: string; linkLabel?: string; repo?: string; status?: string }
 
 // Small math typesetting helpers for project write-ups (no external math library needed).
 function Frac({ top, bottom }: { top: React.ReactNode; bottom: React.ReactNode }) {
@@ -196,7 +196,7 @@ const projects: ProjectItem[] = [
     ],
   },
   {
-    id: 'spendly', name: 'Spendly', platform: 'iOS & macOS app', stack: ['Swift', 'SwiftUI', 'Mac Catalyst', 'WidgetKit'],
+    id: 'spendly', name: 'Spendly', status: 'Halted', platform: 'iOS & macOS app', stack: ['Swift', 'SwiftUI', 'Mac Catalyst', 'WidgetKit'],
     summary: 'A personal finance and savings management app built with Swift and SwiftUI.',
     description: [
       'Spendly is a personal finance and savings management application built using Swift, SwiftUI, and Mac Catalyst. Designed for personal use, it helps users track their money, manage expenses, set budgets, and stay motivated to save without connecting to real bank accounts.',
@@ -213,7 +213,7 @@ const projects: ProjectItem[] = [
     ],
   },
   {
-    id: 'scorly', name: 'Scorly', platform: 'Web platform', stack: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
+    id: 'scorly', name: 'Scorly', status: 'Halted', platform: 'Web platform', stack: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
     summary: 'An SAT practice tracker for recording questions, reviewing mistakes, and measuring progress.',
     description: [
       'Scorly is an SAT practice tracking platform designed to help students record questions, analyze performance, review mistakes, and monitor improvement over time. It organizes individual SAT questions by topic, subtopic, difficulty, time spent, and answer accuracy, allowing students to identify weaknesses and focus their revision effectively. The platform also connects students directly with their parents or guardians, allowing them to view real-time progress dashboards, analyze strengths and weaknesses, and stay actively involved in the preparation journey.',
@@ -573,6 +573,7 @@ function ProjectShowcase() {
     <div className="project-grid">{projects.map((project) => {
       const cover = project.images.find((image) => image.src)
       return <div className="project-card-wrap" key={project.id}>
+      {project.status && <span className="project-status-badge" title="In development, paused for now"><span aria-hidden="true"/>{project.status}</span>}
       {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`${project.linkLabel ?? 'Open'} ${project.name} (opens in a new tab)`}><span className="project-live-dot" aria-hidden="true"/>{project.linkLabel ?? 'Live'} <span aria-hidden="true">↗</span></a>}
       <button className="project-card" onClick={(event) => openProject(project, event)} aria-haspopup="dialog">
         {cover && <span className={`project-card-media ${cover.className ?? ''}`}><img src={cover.src} alt="" loading="lazy" decoding="async"/></span>}
@@ -588,7 +589,7 @@ function ProjectShowcase() {
     })}</div>
     {selectedProject && createPortal(<div className={`project-modal-backdrop ${projectDismiss.closing ? 'is-closing' : ''}`} onClick={(event) => { if (event.target === event.currentTarget) projectDismiss.dismiss(() => setSelectedProject(null)) }} onKeyDown={(event) => { if (event.key === 'Escape') projectDismiss.dismiss(() => setSelectedProject(null)) }}>
       <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-describedby="project-modal-summary">
-        <div className="project-modal-heading"><div><p className="eyebrow"><span className="eyebrow-line"/>{selectedProject.platform}</p><h2 id="project-modal-title">{selectedProject.name}</h2><p id="project-modal-summary" className="project-modal-summary">{selectedProject.summary}</p><span className="project-stack" aria-label="Built with">{selectedProject.stack.map((tool) => <span key={tool}>{tool}</span>)}</span>{(selectedProject.link || selectedProject.repo) && <span className="project-live-actions">
+        <div className="project-modal-heading"><div><p className="eyebrow"><span className="eyebrow-line"/>{selectedProject.platform}</p>{selectedProject.status && <span className="project-status-badge is-inline" title="In development, paused for now"><span aria-hidden="true"/>{selectedProject.status} · in development, paused for now</span>}<h2 id="project-modal-title">{selectedProject.name}</h2><p id="project-modal-summary" className="project-modal-summary">{selectedProject.summary}</p><span className="project-stack" aria-label="Built with">{selectedProject.stack.map((tool) => <span key={tool}>{tool}</span>)}</span>{(selectedProject.link || selectedProject.repo) && <span className="project-live-actions">
           {selectedProject.link && <a className="button button-primary project-live-button" href={selectedProject.link} target="_blank" rel="noreferrer">{selectedProject.linkLabel ?? 'Open'} {selectedProject.name} <span aria-hidden="true">↗</span></a>}
           {selectedProject.repo && <a className="button button-outline project-live-button" href={selectedProject.repo} target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>}
         </span>}</div><button ref={closeButton} className="project-modal-close" onClick={() => projectDismiss.dismiss(() => setSelectedProject(null))} aria-label="Close project details">×</button></div>
